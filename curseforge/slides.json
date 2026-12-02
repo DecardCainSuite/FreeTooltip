@@ -1,0 +1,11 @@
+{ "addon": "FreeTooltip", "name": "Free Tooltip", "prefix": "ftip", "slides": [
+  { "text": "The game's tooltips, easier to read, in the Free suite's look.",
+    "bullets": ["Border in **class** or **reaction** colour", "Guild rank, level by difficulty, \"Target: **YOU**\"", "Item level and IDs", "At the cursor if you like"],
+    "shots": [ { "id": "hero", "what": "Tooltip on a guild member (class border, guild rank, target)", "tag": "Players" } ] },
+  { "title": "Who is it, who do they target", "text": "Name in class colour, guild line with the rank (green for your own guild), level coloured by difficulty.",
+    "bullets": ["\"Target: **YOU**\" stands out in red", "NPC borders: red hostile, yellow neutral, green friendly"],
+    "shots": [ { "id": "target", "what": "Tooltip of a mob targeting you (red border, Target: YOU)", "tag": "Target: YOU" },
+               { "id": "npc", "what": "Tooltip of a neutral NPC (yellow border)" } ] },
+  { "title": "Items and spells", "text": "Item level on equipment; item and spell IDs always, with Shift, or never.",
+    "bullets": ["Works on links in chat too", "IDs help with addons, macros and bug reports"],
+    "shots": [ { "id": "item", "what": "Tooltip of a weapon with its item level and ID", "tag": "Item level" } ] } ] }

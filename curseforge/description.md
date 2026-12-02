@@ -10,7 +10,11 @@
 
 ## Gallery (title — description)
 
-(to make from in-game screenshots)
+1. `images/ftip_1.png` — **Free Tooltip** — The game's tooltips, easier to read, in the Free suite's look.
+2. `images/ftip_2.png` — **Who is it, who do they target** — Name in class colour, guild line with the rank (green for your own guild), level coloured by difficulty.
+3. `images/ftip_3.png` — **Items and spells** — Item level on equipment; item and spell IDs always, with Shift, or never.
+
+The slides have dashed frames waiting for screenshots: see `curseforge/shots/README.md`, then run `python3 curseforge/build_gallery.py` from the repo root.
 
 ---
 
