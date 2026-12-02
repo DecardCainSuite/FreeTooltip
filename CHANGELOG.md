@@ -1,3 +1,8 @@
+## Free Tooltip 0.2.0
+
+- **Vendor price** on items, times the stack under the mouse ("Sells for 1g 20s (x5)"), when the game does not show it already.
+- **Targeted by**: on a unit, the members of your group who target it, in class colours.
+
 ## Free Tooltip 0.1.0
 
 First version.

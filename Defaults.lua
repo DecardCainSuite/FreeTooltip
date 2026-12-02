@@ -19,6 +19,8 @@ ns.DEFAULTS = {
 
     -- items and spells
     itemLevel = true,
+    sellPrice = true,          -- "Sells for ..." on items (times the stack)
+    targetedBy = true,         -- "Targeted by: ..." group members on unit tooltips
     ids = "SHIFT",             -- show item / spell IDs: ALWAYS, SHIFT (while Shift is held), NEVER
 
     -- position

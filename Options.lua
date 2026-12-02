@@ -5,7 +5,7 @@ local UI = LibStub("LibFreeUI-1.0")
 local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 
 local kit = UI:New({ name = "FreeTooltipOptions", title = "Free Tooltip", sub = "Tooltips", addon = ADDON,
-                     icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 860, h = 600 })
+                     icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 860, h = 660 })
 kit.o.tabs = { { "main", "Tooltips" }, { "profiles", "Profiles" } }
 
 local function P() return ns.P() end
@@ -38,6 +38,8 @@ local function Build()
     kit:SwitchRow(p, "Item level on equipment", RX, kit:Y(8), COLW, Get("itemLevel"), Set("itemLevel"))
     kit:Label(p, "IDs", RX, kit:Y(9) - 5)
     kit:Segmented(p, { { "ALWAYS", "Always" }, { "SHIFT", "With Shift" }, { "NEVER", "Never" } }, RX + 60, kit:Y(9), COLW - 60, Get("ids"), Set("ids"))
+    kit:SwitchRow(p, "Vendor price (times the stack)", RX, kit:Y(10), COLW, Get("sellPrice"), Set("sellPrice"))
+    kit:SwitchRow(p, "Which group members target it", LX, kit:Y(11), COLW, Get("targetedBy"), Set("targetedBy"))
 
     local pp = pages.profiles
     local PM = function() return ns.profiles end

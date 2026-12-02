@@ -46,3 +46,8 @@ eq("class border", BORDER and BORDER[1], 0.25)
 eq("no runtime error", #(FreeTooltipDB.errors or {}), 0)
 for _, e in ipairs(FreeTooltipDB.errors or {}) do io.write("  error: " .. e.where .. ": " .. e.msg .. "\n") end
 io.write(string.format("%d passed, %d failed\n", pass, fail))
+pass, fail = 0, 0
+eq("coins", (ns.Coins(12345):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), "1g 23s 45c")
+local n = ns.TargetedBy({ { unit = "party1", name = "A" }, { unit = "party2", name = "B" } }, function(u) return u == "party2" end)
+eq("targeted by", n[1], "B"); eq("targeted by count", #n, 1)
+io.write(string.format("0.2: %d passed, %d failed\n", pass, fail))

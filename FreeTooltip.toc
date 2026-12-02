@@ -3,7 +3,7 @@
 ## Notes: Clearer tooltips: class-coloured names and borders, guild rank, what the unit targets, level by difficulty, item level and IDs, at the cursor if you like, in the Free suite's look. /ftip
 ## Category: Tooltip
 ## Author: DecardCain
-## Version: 0.1.0
+## Version: 0.2.0
 ## IconTexture: Interface\AddOns\FreeTooltip\Media\icon
 ## OptionalDeps: FreeHub, LibSharedMedia-3.0, SharedMediaAdditionalFonts
 ## SavedVariables: FreeTooltipDB
@@ -22,5 +22,6 @@ Style.lua
 Unit.lua
 Item.lua
 Anchor.lua
+Extra.lua
 Options.lua
 Minimap.lua
