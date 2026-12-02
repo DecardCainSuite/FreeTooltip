@@ -1,0 +1,48 @@
+local ns = NS
+local pass, fail = 0, 0
+local function eq(n, g, w) if g == w then pass = pass + 1 else fail = fail + 1; io.write("FAIL " .. n .. "\n   got:  " .. tostring(g) .. "\n   want: " .. tostring(w) .. "\n") end end
+LEVEL = "Level"
+-- a fake GameTooltip with lines
+local lines = {}
+local function mkline(i) local l = CreateFrame("Frame", "GameTooltipTextLeft" .. i); l._text = ""; l.SetTextColor = function(self, r, g, b) self._rgb = { r, g, b } end; return l end
+for i = 1, 6 do lines[i] = mkline(i) end
+GameTooltip = CreateFrame("Frame", "GameTooltip")
+GameTooltip._lines = 3
+GameTooltip.NumLines = function(self) return self._lines end
+GameTooltip.AddLine = function(self, t) self._lines = self._lines + 1; lines[self._lines]._text = t end
+GameTooltip.GetUnit = function() return "Megas Magisos", "mouseover" end
+GameTooltip.GetOwner = function() return UIParent end
+GameTooltip.IsForbidden = function() return false end
+GameTooltip.NineSlice = { SetCenterColor = function(_, r, g, b, a) CENTER = a end, SetBorderColor = function(_, r, g, b) BORDER = { r, g, b } end }
+lines[1]._text = "Megas Magisos"; lines[2]._text = "<Cain>"; lines[3]._text = "Level 24 Human Mage (Player)"
+UnitExists = function(u) return u == "mouseover" or u == "mouseovertarget" end
+UnitIsPlayer = function(u) return true end
+UnitClass = function(u) return "Mage", "MAGE" end
+UnitLevel = function() return 24 end
+UnitIsUnit = function(a, b) return a == "mouseovertarget" and b == "player" end
+GetGuildInfo = function(u) if u == "player" then return "Cain", "GM" end return "Cain", "Officer" end
+GetQuestDifficultyColor = function() return { r = 1, g = 1, b = 0 } end
+UnitReaction = function() return 5 end
+CALLS = {}
+TooltipDataProcessor = { AddTooltipPostCall = function(kind, fn) CALLS[kind] = fn end }
+Enum = { TooltipDataType = { Unit = 2, Item = 0, Spell = 1 } }
+GameTooltip_SetDefaultAnchor = function() end
+
+FIRE("ADDON_LOADED", "FreeTooltip"); FIRE("PLAYER_LOGIN")
+eq("no init error", #(FreeTooltipDB.errors or {}), 0)
+for _, e in ipairs(FreeTooltipDB.errors or {}) do io.write("  init error: " .. e.where .. ": " .. e.msg .. "\n") end
+eq("guild line", ns.GuildLine("<Cain>", "Cain", "Officer"), "<Cain> |cff9a9fb0Officer|r")
+eq("guild other", ns.GuildLine("Level 3", "Cain", "Officer"), nil)
+eq("level line", ns.LevelLine("Level 24 Human Mage", "ffffff00"), "Level |cffffff0024|r Human Mage")
+eq("level ??", ns.LevelLine("Level ?? Elite", "ffff0000"), "Level |cffff0000??|r Elite")
+eq("ids always", ns.ShowIDs("ALWAYS", false), true); eq("ids shift no", ns.ShowIDs("SHIFT", false), false); eq("ids shift yes", ns.ShowIDs("SHIFT", true), true)
+CALLS[2](GameTooltip)
+eq("name coloured", lines[1]._rgb and lines[1]._rgb[1], 0.25)
+eq("rank added", lines[2]._text, "<Cain> |cff9a9fb0Officer|r")
+eq("same guild green", lines[2]._rgb and lines[2]._rgb[1], 0.45)
+eq("level coloured", lines[3]._text, "Level |cffffff0024|r Human Mage (Player)")
+eq("target you", lines[4]._text, "Target: |cffff6b61YOU|r")
+eq("class border", BORDER and BORDER[1], 0.25)
+eq("no runtime error", #(FreeTooltipDB.errors or {}), 0)
+for _, e in ipairs(FreeTooltipDB.errors or {}) do io.write("  error: " .. e.where .. ": " .. e.msg .. "\n") end
+io.write(string.format("%d passed, %d failed\n", pass, fail))
