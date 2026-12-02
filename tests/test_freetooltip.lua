@@ -24,7 +24,7 @@ GetGuildInfo = function(u) if u == "player" then return "Cain", "GM" end return 
 GetQuestDifficultyColor = function() return { r = 1, g = 1, b = 0 } end
 UnitReaction = function() return 5 end
 CALLS = {}
-TooltipDataProcessor = { AddTooltipPostCall = function(kind, fn) CALLS[kind] = fn end }
+TooltipDataProcessor = { AddTooltipPostCall = function(kind, fn) local prev = CALLS[kind]; CALLS[kind] = prev and function(t) prev(t); fn(t) end or fn end }
 Enum = { TooltipDataType = { Unit = 2, Item = 0, Spell = 1 } }
 GameTooltip_SetDefaultAnchor = function() end
 
