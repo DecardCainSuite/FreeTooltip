@@ -5,8 +5,12 @@ local UI = LibStub("LibFreeUI-1.0")
 local MEDIA = "Interface\\AddOns\\" .. ADDON .. "\\Media\\"
 
 local kit = UI:New({ name = "FreeTooltipOptions", title = "Free Tooltip", sub = "Tooltips", addon = ADDON,
-                     icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 860, h = 660 })
-kit.o.tabs = { { "main", "Tooltips" }, { "profiles", "Profiles" } }
+                     icon = MEDIA .. "icon", circle = MEDIA .. "circle", shadow = MEDIA .. "shadow", w = 780, h = 600,
+                     nav = {
+                         { "Tooltips", { { "look", "Look" }, { "position", "Position" }, { "units", "Units" }, { "items", "Items and spells" } } },
+                         { false, { { "profiles", "Profiles" } } },
+                     } })
+-- kit.o.tabs = { { "main", "Tooltips" }, { "profiles", "Profiles" } }   -- 0.2: two tabs; 0.3: side list (LibFreeUI 6)
 
 local function P() return ns.P() end
 local function Get(k) return function() return P()[k] end end
@@ -14,63 +18,40 @@ local function Set(k) return function(v) P()[k] = v; ns.Changed(); kit:Refresh()
 
 local function Build()
     local pages = kit:Build()
-    local LX, RX, COLW = kit.LX, kit.RX, kit.COLW
-    local p = pages.main
-    kit:Caption(p, "Look", LX, 0)
-    kit:SwitchRow(p, "Free suite look (dark, thin border)", LX, kit:Y(1), COLW, Get("style"), Set("style"))
-    kit:SliderRow(p, "Background opacity", LX, kit:Y(2), COLW, Get("bgAlpha"), function(v) P().bgAlpha = v end, { lo = 0.3, hi = 1, step = 0.05, min = 0, max = 1 })
-    kit:SwitchRow(p, "Border in class colour (players)", LX, kit:Y(3), COLW, Get("borderByClass"), Set("borderByClass"))
-    kit:SwitchRow(p, "Border by reaction (NPCs)", LX, kit:Y(4), COLW, Get("borderByReaction"), Set("borderByReaction"))
-    kit:SliderRow(p, "Scale", LX, kit:Y(5), COLW, Get("scale"), function(v) P().scale = v; ns.Changed() end, { lo = 0.6, hi = 1.6, step = 0.05, min = 0.4, max = 2 })
-    kit:Caption(p, "Position", LX, kit:Y(7))
-    kit:Segmented(p, { { "DEFAULT", "Game's corner" }, { "CURSOR", "At the cursor" } }, LX, kit:Y(8), COLW, Get("anchor"), Set("anchor"))
-    kit:SliderRow(p, "Cursor offset X", LX, kit:Y(9), COLW, Get("cursorX"), function(v) P().cursorX = math.floor(v) end, { lo = -60, hi = 60, step = 2, min = -200, max = 200 })
-    kit:SliderRow(p, "Cursor offset Y", LX, kit:Y(10), COLW, Get("cursorY"), function(v) P().cursorY = math.floor(v) end, { lo = -60, hi = 60, step = 2, min = -200, max = 200 })
+    local c = kit:Column(pages.look)
+    c:Section("Look")
+    c:Switch("Free suite look (dark, thin border)", Get("style"), Set("style"))
+    c:Slider("Background opacity", Get("bgAlpha"), function(v) P().bgAlpha = v end, { lo = 0.3, hi = 1, step = 0.05, min = 0, max = 1 })
+    c:Slider("Scale", Get("scale"), function(v) P().scale = v; ns.Changed() end, { lo = 0.6, hi = 1.6, step = 0.05, min = 0.4, max = 2 })
+    c:Section("Border")
+    c:Switch("Border in class colour (players)", Get("borderByClass"), Set("borderByClass"))
+    c:Switch("Border by reaction (NPCs)", Get("borderByReaction"), Set("borderByReaction"))
 
-    kit:Caption(p, "Units", RX, 0)
-    kit:SwitchRow(p, "Player names in class colour", RX, kit:Y(1), COLW, Get("nameByClass"), Set("nameByClass"))
-    kit:SwitchRow(p, "Guild with rank", RX, kit:Y(2), COLW, Get("guildRank"), Set("guildRank"))
-    kit:SwitchRow(p, "What the unit targets", RX, kit:Y(3), COLW, Get("showTarget"), Set("showTarget"))
-    kit:SwitchRow(p, "Level coloured by difficulty", RX, kit:Y(4), COLW, Get("levelByDifficulty"), Set("levelByDifficulty"))
-    kit:SwitchRow(p, "Hide world tooltips in combat", RX, kit:Y(5), COLW, Get("hideInCombat"), Set("hideInCombat"))
-    kit:Hint(p, "Hold Shift to see them anyway.", RX, kit:Y(6) + 6, COLW)
-    kit:Caption(p, "Items and spells", RX, kit:Y(7))
-    kit:SwitchRow(p, "Item level on equipment", RX, kit:Y(8), COLW, Get("itemLevel"), Set("itemLevel"))
-    kit:Label(p, "IDs", RX, kit:Y(9) - 5)
-    kit:Segmented(p, { { "ALWAYS", "Always" }, { "SHIFT", "With Shift" }, { "NEVER", "Never" } }, RX + 60, kit:Y(9), COLW - 60, Get("ids"), Set("ids"))
-    kit:SwitchRow(p, "Vendor price (times the stack)", RX, kit:Y(10), COLW, Get("sellPrice"), Set("sellPrice"))
-    kit:SwitchRow(p, "Which group members target it", LX, kit:Y(11), COLW, Get("targetedBy"), Set("targetedBy"))
+    c = kit:Column(pages.position)
+    c:Section("Position")
+    c:Choice("Place", { { "DEFAULT", "Game's corner" }, { "CURSOR", "At the cursor" } }, Get("anchor"), Set("anchor"))
+    c:Slider("Cursor offset X", Get("cursorX"), function(v) P().cursorX = math.floor(v) end, { lo = -60, hi = 60, step = 2, min = -200, max = 200 })
+    c:Slider("Cursor offset Y", Get("cursorY"), function(v) P().cursorY = math.floor(v) end, { lo = -60, hi = 60, step = 2, min = -200, max = 200 })
 
-    local pp = pages.profiles
-    local PM = function() return ns.profiles end
-    local function items(except)
-        local out, m = {}, PM()
-        if not m then return out end
-        for _, name in ipairs(m:List()) do if not (except and name == m:Current()) then out[#out + 1] = { key = name, label = name } end end
-        return out
-    end
-    kit:Caption(pp, "Profile", LX, 0)
-    kit:Dropdown(pp, "This character", LX, kit:Y(1), COLW, function() return items(false) end,
-        function() return PM() and PM():Current() end, function(v) if PM() then PM():Set(v); ns.Changed(); kit:Refresh() end end)
-    kit:Dropdown(pp, "Copy settings", LX, kit:Y(2), COLW, function() return items(true) end,
-        function() return "from another profile..." end, function(v) if PM() then PM():CopyFrom(v); ns.Changed(); kit:Refresh() end end)
-    kit:Dropdown(pp, "Delete", LX, kit:Y(3), COLW, function() return items(true) end,
-        function() return "choose a profile..." end, function(v) if PM() then PM():Delete(v); kit:Refresh() end end)
-    local LFP = LibStub("LibFreeProfiles-1.0", true)
-    local bExp = kit:Button(pp, "Export profile", 150, false, function()
-        if LFP and PM() then LFP:ShowExport("Export Free Tooltip profile: " .. PM():Current(), PM():Export()) end
-    end)
-    bExp:SetPoint("TOPLEFT", RX, kit:Y(1)); kit:Flow(bExp, "TOPLEFT", RX, kit:Y(1))
-    local bImp = kit:Button(pp, "Import profile", 150, false, function()
-        if LFP and PM() then
-            LFP:ShowImport("Import a Free Tooltip profile", "Imported", function(text, name)
-                local ok, res = PM():Import(text, name)
-                if ok then ns.Changed(); kit:Refresh() end
-                return ok, res
-            end)
-        end
-    end)
-    bImp:SetPoint("LEFT", bExp, "RIGHT", 8, 0)
+    c = kit:Column(pages.units)
+    c:Section("Units")
+    c:Switch("Player names in class colour", Get("nameByClass"), Set("nameByClass"))
+    c:Switch("Guild with rank", Get("guildRank"), Set("guildRank"))
+    c:Switch("Level coloured by difficulty", Get("levelByDifficulty"), Set("levelByDifficulty"))
+    c:Section("Targets")
+    c:Switch("What the unit targets", Get("showTarget"), Set("showTarget"))
+    c:Switch("Which group members target it", Get("targetedBy"), Set("targetedBy"))
+    c:Section("Combat")
+    c:Switch("Hide world tooltips in combat", Get("hideInCombat"), Set("hideInCombat"))
+    c:Hint("Hold Shift to see them anyway.", true)
+
+    c = kit:Column(pages.items)
+    c:Section("Items and spells")
+    c:Switch("Item level on equipment", Get("itemLevel"), Set("itemLevel"))
+    c:Switch("Vendor price (times the stack)", Get("sellPrice"), Set("sellPrice"))
+    c:Choice("IDs", { { "ALWAYS", "Always" }, { "SHIFT", "With Shift" }, { "NEVER", "Never" } }, Get("ids"), Set("ids"))
+
+    kit:ProfilesPage(pages.profiles, { mgr = function() return ns.profiles end, title = "Free Tooltip", switched = function() ns.Changed() end })
 end
 
 local function DoBuild() if not kit.frame then Build() end end
