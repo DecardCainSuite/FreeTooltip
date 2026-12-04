@@ -3,7 +3,7 @@
 ## Notes: Clearer tooltips: class-coloured names and borders, guild rank, what the unit targets, level by difficulty, item level and IDs, at the cursor if you like, in the Free suite's look. /ftip
 ## Category: Tooltip
 ## Author: DecardCain
-## Version: 0.2.0
+## Version: 0.3.0
 ## X-Curse-Project-ID: 1847090
 ## IconTexture: Interface\AddOns\FreeTooltip\Media\icon
 ## OptionalDeps: FreeHub, LibSharedMedia-3.0, SharedMediaAdditionalFonts

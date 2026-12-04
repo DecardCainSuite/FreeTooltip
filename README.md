@@ -1,7 +1,7 @@
 <p align="center"><img src="curseforge/images/FreeTooltip-logo-400.png" width="120" alt="Free Tooltip logo"></p>
 <h1 align="center">Free Tooltip</h1>
 <p align="center">Clearer tooltips: class-coloured names and borders, guild rank, what the unit targets, level by difficulty, item level and IDs, at the cursor if you like.</p>
-<p align="center">version <b>0.2.0</b> · WoW Forever (1.60.1) · <code>/ftip</code></p>
+<p align="center">version <b>0.3.0</b> · WoW Forever (1.60.1) · <code>/ftip</code></p>
 
 
 The game's tooltips, easier to read, in the Free suite's look.
