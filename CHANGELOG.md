@@ -1,3 +1,8 @@
+## Free Tooltip 0.3.1
+
+- **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
+- **Windows in combat**: the options window closes when a fight starts and opens again when it ends (open in a fight, it could not be closed and Escape only emptied it).
+
 ## Free Tooltip 0.3.0
 
 - **Health bar** under unit tooltips: flat, in class colour (players) or by reaction (NPCs), with the percent; height and texture can be set.
