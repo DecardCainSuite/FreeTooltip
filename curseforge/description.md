@@ -41,6 +41,12 @@ The game's tooltips, easier to read, in the Free suite's look.
 - Item level on equipment.
 - Item and spell IDs: always, while Shift is held, or never.
 
+## Health bar, states and font
+
+- Restyled health bar, Elite / Rare / Boss, AFK / DND / Dead / Ghost / Offline, compact mode.
+- "You have N in bags · M in the bank" and stack size on items; item level on weapons and armour only.
+- Choose the tooltip font and size.
+
 ## Position
 
 Tooltips the game puts in its corner can follow the cursor instead, with adjustable offsets. Hide world tooltips during a fight if you like (Shift still shows them).
