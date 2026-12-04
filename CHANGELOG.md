@@ -1,3 +1,12 @@
+## Free Tooltip 0.3.0
+
+- **Health bar** under unit tooltips: flat, in class colour (players) or by reaction (NPCs), with the percent; height and texture can be set.
+- **Elite, Rare, Boss** after the level, and **AFK, DND, Dead, Ghost, Offline** after the name.
+- **Compact**: the PvP and faction lines are hidden.
+- Items: **how many you have** (bags, and bank once you have opened it) and the **stack size**.
+- **Tooltip font**: any font of the suite, with a size offset (the game's own font by default).
+- Fix: the item level showed on items that are not gear (hearthstone, food...).
+
 ## Free Tooltip 0.2.0
 
 - **Options window**: a side list (look, position, units, items and spells, profiles), one column, every control aligned.

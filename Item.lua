@@ -24,9 +24,12 @@ local function OnItem(tip)
     local P = ns.P()
     local id = tonumber(link:match("item:(%d+)"))
     if P.itemLevel and C_Item and C_Item.GetDetailedItemLevelInfo then
-        local equip = select(9, C_Item.GetItemInfo(link))
+        local _, _, _, _, _, _, _, _, equip, _, _, classID = C_Item.GetItemInfo(link)
         local ilvl = C_Item.GetDetailedItemLevelInfo(link)
-        if equip and equip ~= "" and ilvl and ilvl > 1 and not Has(tip, "Item level") and not Has(tip, (ITEM_LEVEL and ITEM_LEVEL:match("^(.-)%%")) or "Item Level") then
+        -- 0.3: weapons and armour only (this client says INVTYPE_NON_EQUIP_IGNORE for everything else)
+        local gear = type(equip) == "string" and equip:find("^INVTYPE_") and equip ~= "INVTYPE_NON_EQUIP_IGNORE" and equip ~= "INVTYPE_BAG"
+            and equip ~= "INVTYPE_AMMO" and equip ~= "INVTYPE_QUIVER" and (classID == nil or classID == 2 or classID == 4)
+        if gear and ilvl and ilvl > 1 and not Has(tip, "Item level") and not Has(tip, (ITEM_LEVEL and ITEM_LEVEL:match("^(.-)%%")) or "Item Level") then
             tip:AddLine("Item level " .. ilvl, 1, 0.82, 0)
         end
     end

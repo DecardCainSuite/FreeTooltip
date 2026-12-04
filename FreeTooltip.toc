@@ -24,5 +24,6 @@ Unit.lua
 Item.lua
 Anchor.lua
 Extra.lua
+More.lua
 Options.lua
 Minimap.lua

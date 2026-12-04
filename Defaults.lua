@@ -23,6 +23,18 @@ ns.DEFAULTS = {
     targetedBy = true,         -- "Targeted by: ..." group members on unit tooltips
     ids = "SHIFT",             -- show item / spell IDs: ALWAYS, SHIFT (while Shift is held), NEVER
 
+    -- 0.3: more
+    healthBar = true,          -- health bar under unit tooltips (class / reaction colour)
+    healthText = true,         -- percent on the bar
+    healthHeight = 6,
+    classification = true,     -- "Elite", "Rare", "Boss" after the level
+    unitState = true,          -- AFK, DND, Dead, Ghost, Offline after the name
+    compact = true,            -- hide the PvP and faction lines
+    itemCount = true,          -- "You have 12 in bags · 30 in the bank"
+    stackSize = true,          -- "Stacks to 20"
+    tipFont = "GAME",          -- GAME = the game's font, or a Free suite font key
+    tipFontDelta = 0,          -- size offset
+
     -- position
     anchor = "CURSOR",         -- DEFAULT (the game's corner) | CURSOR
     cursorX = 20, cursorY = 0,

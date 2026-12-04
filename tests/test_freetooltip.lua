@@ -51,3 +51,22 @@ eq("coins", (ns.Coins(12345):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), "1g
 local n = ns.TargetedBy({ { unit = "party1", name = "A" }, { unit = "party2", name = "B" } }, function(u) return u == "party2" end)
 eq("targeted by", n[1], "B"); eq("targeted by count", #n, 1)
 io.write(string.format("0.2: %d passed, %d failed\n", pass, fail))
+
+-- 0.3
+do
+    local pass, fail = 0, 0
+    local function eq(n, g, w) if g == w then pass = pass + 1 else fail = fail + 1; io.write("FAIL " .. n .. " got " .. tostring(g) .. " want " .. tostring(w) .. "\n") end end
+    local ns = NS
+    eq("class tag elite", ns.ClassTag("elite") ~= nil, true)
+    eq("class tag normal", ns.ClassTag("normal"), nil)
+    eq("state none", ns.StateTag(false, false, false, false, false), nil)
+    eq("state afk dead", (ns.StateTag(true, false, true, false, false) or ""):find("Dead") ~= nil, true)
+    eq("count bags", ns.CountLine(12, 12), "12 in bags")
+    eq("count bank", ns.CountLine(12, 42), "12 in bags · 30 in the bank")
+    eq("count none", ns.CountLine(0, 0), nil)
+    eq("defaults", ns.P().healthBar and ns.P().tipFont, "GAME")
+    ns.Toggle()
+    eq("no error", #(FreeTooltipDB.errors or {}), 0)
+    for _, e in ipairs(FreeTooltipDB.errors or {}) do io.write("  error: " .. e.where .. ": " .. e.msg .. "\n") end
+    io.write(string.format("0.3: %d passed, %d failed\n", pass, fail))
+end
