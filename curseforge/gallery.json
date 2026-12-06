@@ -1,0 +1,12 @@
+[
+ {
+  "file": "images/ftip_1.png",
+  "title": "Free Tooltip",
+  "text": "The game's tooltips, easier to read, in the Free suite's look."
+ },
+ {
+  "file": "images/ftip_2.png",
+  "title": "Items and spells",
+  "text": "Item level on equipment; item and spell IDs always, with Shift, or never."
+ }
+]
