@@ -1,3 +1,7 @@
+## Free Tooltip 0.3.2
+
+- **Safer cursor anchor**: a tooltip is no longer anchored to a protected frame of the game (it stays where the game puts it).
+
 ## Free Tooltip 0.3.1
 
 - **Profiles under your full name**: names have a space on this server and the game gave the first name only, so two characters with the same first name (Decard Exe, Decard Cainn) shared their profile. Each character is now known by its full name and takes over the profile it had (its own copy when it was its old personal profile).
