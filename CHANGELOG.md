@@ -1,3 +1,7 @@
+## Free Tooltip (unreleased)
+
+- **Cursor anchor with a protected owner**: when the owner of a tooltip is protected or missing, the tooltip now follows the cursor (UIParent is used as its owner). It no longer stays where the game puts it, as 0.3.2 said.
+
 ## Free Tooltip 0.3.2
 
 - **Safer cursor anchor**: a tooltip is no longer anchored to a protected frame of the game (it stays where the game puts it).
