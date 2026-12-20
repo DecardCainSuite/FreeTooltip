@@ -10,8 +10,9 @@ ns.Module("anchor", function()
         local P = ns.P()
         if P.anchor ~= "CURSOR" or tip ~= GameTooltip then return end
         if tip.IsForbidden and tip:IsForbidden() then return end
-        -- A forbidden parent (a secure frame of the game) must not become the tooltip's owner.
-        if parent and parent.IsForbidden and parent:IsForbidden() then return end
-        tip:SetOwner(parent or UIParent, "ANCHOR_CURSOR_RIGHT", tonumber(P.cursorX) or 20, tonumber(P.cursorY) or 0)
+        -- A missing or forbidden parent (a secure frame of the game) must not become the tooltip's owner: use UIParent.
+        local owner = parent
+        if not owner or (owner.IsForbidden and owner:IsForbidden()) then owner = UIParent end
+        tip:SetOwner(owner, "ANCHOR_CURSOR_RIGHT", tonumber(P.cursorX) or 20, tonumber(P.cursorY) or 0)
     end)
 end)
