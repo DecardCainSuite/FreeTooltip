@@ -70,3 +70,22 @@ do
     for _, e in ipairs(FreeTooltipDB.errors or {}) do io.write("  error: " .. e.where .. ": " .. e.msg .. "\n") end
     io.write(string.format("0.3: %d passed, %d failed\n", pass, fail))
 end
+
+-- audit (0.4.1): a tooltip is writable only when a plain read works; the backdrop centre is restyled after the game
+do
+    local pass, fail = 0, 0
+    local function eq(n, g, w) if g == w then pass = pass + 1 else fail = fail + 1; io.write("FAIL " .. n .. " got " .. tostring(g) .. " want " .. tostring(w) .. "\n") end end
+    local ns = NS
+    eq("forbidden not ready", ns.TipReady({ IsForbidden = function() return true end, GetWidth = function() return 1 end }), false)
+    eq("restricted not ready", ns.TipReady({ IsForbidden = function() return false end, GetWidth = function() error("restricted") end }), false)
+    eq("plain tip ready", ns.TipReady(GameTooltip), true)
+    eq("nil not ready", ns.TipReady(nil), false)
+    local centre
+    local shared = { IsForbidden = function() return false end, GetWidth = function() return 400 end,
+        NineSlice = { SetCenterColor = function(_, r, g, b, a) centre = a end, SetBorderColor = function() error("border touched") end } }
+    ns.P().style = true
+    ns.BackdropTip(shared)
+    eq("backdrop centre set", centre, ns.P().bgAlpha or 0.92)
+    eq("no runtime error (audit)", #(FreeTooltipDB.errors or {}), 0)
+    io.write(string.format("0.4.1: %d passed, %d failed\n", pass, fail))
+end

@@ -35,7 +35,7 @@ local function UnitOf(tip)
 end
 
 local function OnUnit(tip)
-    if tip ~= GameTooltip or (tip.IsForbidden and tip:IsForbidden()) then return end
+    if tip ~= GameTooltip or not ns.TipReady(tip) then return end
     local P = ns.P()
     local unit = UnitOf(tip)
     if not unit then return end

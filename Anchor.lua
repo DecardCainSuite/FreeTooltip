@@ -6,7 +6,8 @@ local ADDON, ns = ...
 
 ns.Module("anchor", function()
     if not GameTooltip_SetDefaultAnchor then return end
-    hooksecurefunc("GameTooltip_SetDefaultAnchor", function(tip, parent)
+    -- runs inside the game's own tooltip call: an error here is logged, never raised into it
+    local function Anchor(tip, parent)
         local P = ns.P()
         if P.anchor ~= "CURSOR" or tip ~= GameTooltip then return end
         if tip.IsForbidden and tip:IsForbidden() then return end
@@ -14,5 +15,6 @@ ns.Module("anchor", function()
         local owner = parent
         if not owner or (owner.IsForbidden and owner:IsForbidden()) then owner = UIParent end
         tip:SetOwner(owner, "ANCHOR_CURSOR_RIGHT", tonumber(P.cursorX) or 20, tonumber(P.cursorY) or 0)
-    end)
+    end
+    hooksecurefunc("GameTooltip_SetDefaultAnchor", function(tip, parent) ns.Safe("anchor", Anchor, tip, parent) end)
 end)

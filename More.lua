@@ -91,7 +91,7 @@ end
 local PVP = PVP or "PvP"
 local FACTIONS = { [FACTION_ALLIANCE or "Alliance"] = true, [FACTION_HORDE or "Horde"] = true }
 local function OnUnit(tip)
-    if tip ~= GameTooltip or (tip.IsForbidden and tip:IsForbidden()) then return end
+    if tip ~= GameTooltip or not ns.TipReady(tip) then return end
     local unit = UnitOf(tip); if not unit then return end
     local P = ns.P()
     if P.classification and not Yes(UnitIsPlayer(unit)) and UnitClassification then
@@ -133,7 +133,7 @@ function ns.CountLine(bags, total)
     return bags .. " in bags"
 end
 local function OnItem(tip)
-    if not tip or (tip.IsForbidden and tip:IsForbidden()) or not tip.GetItem then return end
+    if not tip or not ns.TipReady(tip) or not tip.GetItem then return end
     local _, link = tip:GetItem()
     if not ns.Str(link) then return end
     local P = ns.P()
@@ -177,6 +177,8 @@ ns.Module("more", function()
         TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tip) ns.Safe("more item", OnItem, tip) end)
     end
     if bar and bar.HookScript then
+        -- the game may show the bar again with its own alpha: re-assert the option on each show
+        bar:HookScript("OnShow", function() ns.Safe("bar alpha", function() if not (bar.IsForbidden and bar:IsForbidden()) then bar:SetAlpha(ns.P().healthBar and 1 or 0) end end) end)
         bar:HookScript("OnValueChanged", function() local u = GameTooltip and select(2, GameTooltip:GetUnit()); if u and not ns.IsSecret(u) then ns.Safe("bar", PaintBar, u) elseif UnitExists("mouseover") then ns.Safe("bar", PaintBar, "mouseover") end end)
     end
 end)

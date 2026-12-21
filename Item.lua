@@ -18,7 +18,7 @@ local function Has(tip, text)
 end
 
 local function OnItem(tip)
-    if not tip or (tip.IsForbidden and tip:IsForbidden()) or not tip.GetItem then return end
+    if not tip or not ns.TipReady(tip) or not tip.GetItem then return end
     local _, link = tip:GetItem()
     if not ns.Str(link) then return end
     local P = ns.P()
@@ -38,7 +38,7 @@ local function OnItem(tip)
 end
 
 local function OnSpell(tip)
-    if not tip or (tip.IsForbidden and tip:IsForbidden()) or not tip.GetSpell then return end
+    if not tip or not ns.TipReady(tip) or not tip.GetSpell then return end
     local _, id = tip:GetSpell()
     if ns.IsSecret(id) or not id then return end
     if ns.ShowIDs(ns.P().ids, IsShiftKeyDown()) then tip:AddDoubleLine("Spell ID", id, 0.5, 0.52, 0.56, 0.7, 0.71, 0.75); tip:Show() end

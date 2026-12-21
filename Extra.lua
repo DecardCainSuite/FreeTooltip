@@ -22,7 +22,7 @@ local function HasMoneyLine(tip)
 end
 
 local function OnItem(tip)
-    if not ns.P().sellPrice or not tip or (tip.IsForbidden and tip:IsForbidden()) or not tip.GetItem then return end
+    if not ns.P().sellPrice or not tip or not ns.TipReady(tip) or not tip.GetItem then return end
     if HasMoneyLine(tip) then return end
     local _, link = tip:GetItem()
     if not ns.Str(link) then return end
@@ -43,7 +43,7 @@ function ns.TargetedBy(members, isTarget)
 end
 
 local function OnUnit(tip)
-    if not ns.P().targetedBy or tip ~= GameTooltip or (tip.IsForbidden and tip:IsForbidden()) then return end
+    if not ns.P().targetedBy or tip ~= GameTooltip or not ns.TipReady(tip) then return end
     local _, unit = tip:GetUnit()
     if unit == nil or ns.IsSecret(unit) then if UnitExists("mouseover") then unit = "mouseover" else return end end
     if not IsInGroup() then return end
