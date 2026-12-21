@@ -1,3 +1,7 @@
+## Unreleased
+
+- **PvP rank** on player tooltips (option, off by default): a "PvP rank N" line from the honour level the game gives. It is kept in compact mode. No line appears when the game gives no readable value.
+
 ## Free Tooltip 0.4.0
 
 - **Cursor anchor with a protected owner**: when the owner of a tooltip is protected or missing, the tooltip now follows the cursor (UIParent is used as its owner). It no longer stays where the game puts it, as 0.3.2 said.

@@ -3,6 +3,8 @@
 --     percent text; secret values go straight into the bar and the percent is drawn only when readable);
 --   * "Elite", "Rare", "Boss" after the level, and the unit's state (AFK, DND, Dead, Ghost, Offline);
 --   * compact: the PvP and faction lines the game adds are hidden;
+--   * "PvP rank N" on players (off by default; kept in compact mode): the honour level the game gives, read only
+--     when it is a plain number (a secret value or a missing function adds no line);
 --   * items: how many you carry (bags, and bank when the game knows it) and the stack size;
 --   * the tooltips' font (any font of the suite), off by default (the game's own font).
 
@@ -29,6 +31,15 @@ function ns.StateTag(afk, dnd, dead, ghost, offline)
     return #t > 0 and table.concat(t, " ") or nil
 end
 local function Yes(v) return v ~= nil and not ns.IsSecret(v) and v and true or false end
+
+-- the PvP rank of a player: the honour level the modern client gives (ElvUI reads the same call on Forever).
+-- Returns nil when the function is missing, the call fails, the value is secret, or the unit has no level.
+function ns.PvpRankOf(unit)
+    if type(UnitHonorLevel) ~= "function" or not unit then return nil end
+    local ok, lvl = pcall(UnitHonorLevel, unit)
+    if not ok or ns.IsSecret(lvl) or type(lvl) ~= "number" or lvl <= 0 then return nil end
+    return math.floor(lvl)
+end
 
 -- ------------------------------------------------------------ health bar
 local bar = GameTooltipStatusBar
@@ -103,6 +114,11 @@ local function OnUnit(tip)
             local l = Line(tip, i); local t = l and ns.Str(l:GetText())
             if t and (t == PVP or FACTIONS[t]) then l:SetText(""); l:Hide() end
         end
+    end
+    -- added after the compact pass, so it stays visible in compact mode
+    if P.pvpRank and Yes(UnitIsPlayer(unit)) then
+        local rank = ns.PvpRankOf(unit)
+        if rank then tip:AddLine("PvP rank " .. rank, 0.8, 0.8, 0.8) end
     end
     PaintBar(unit)
     tip:Show()

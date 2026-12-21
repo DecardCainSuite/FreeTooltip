@@ -30,6 +30,7 @@ ns.DEFAULTS = {
     classification = true,     -- "Elite", "Rare", "Boss" after the level
     unitState = true,          -- AFK, DND, Dead, Ghost, Offline after the name
     compact = true,            -- hide the PvP and faction lines
+    pvpRank = false,           -- "PvP rank N" on players, shown even in compact mode (off by default)
     itemCount = true,          -- "You have 12 in bags · 30 in the bank"
     stackSize = true,          -- "Stacks to 20"
     tipFont = "GAME",          -- GAME = the game's font, or a Free suite font key
