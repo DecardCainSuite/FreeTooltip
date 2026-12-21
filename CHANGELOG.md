@@ -1,6 +1,7 @@
 ## Unreleased
 
 - **PvP rank** on player tooltips (option, off by default): a "PvP rank N" line from the honour level the game gives. It is kept in compact mode. No line appears when the game gives no readable value.
+- **Audit fixes**: tooltips are written to only when the game gives a plain read of their size, not only when `IsForbidden` says so. The default-anchor hook logs its errors instead of raising them into the game. Tooltips already visible when the addon loads are styled at once. Shared tooltips (quest, comparison) keep the Free background. The health bar's alpha is re-applied on each show.
 
 ## Free Tooltip 0.4.0
 

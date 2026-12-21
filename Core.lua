@@ -10,6 +10,12 @@ local db
 -- ------------------------------------------------------------ secret values
 local issecret = issecretvalue
 function ns.IsSecret(v) return issecret ~= nil and issecret(v) and true or false end
+-- a tooltip we may write to: not forbidden, and a plain read of its size works (the game can restrict a frame
+-- without IsForbidden saying so, as TipTac's Forever code shows)
+function ns.TipReady(tip)
+    if not tip or (tip.IsForbidden and tip:IsForbidden()) then return false end
+    return (pcall(tip.GetWidth, tip)) and true or false
+end
 -- a plain string we may read, or nil
 function ns.Str(v)
     if issecret and issecret(v) then return nil end
