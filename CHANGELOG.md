@@ -1,6 +1,7 @@
 ## Free Tooltip (unreleased)
 
 - **Cursor anchor with a protected owner**: when the owner of a tooltip is protected or missing, the tooltip now follows the cursor (UIParent is used as its owner). It no longer stays where the game puts it, as 0.3.2 said.
+- **Hidden values in unit lines**: when the game hides whether a unit is you, the "Target: YOU" and group-target lines no longer read that value directly.
 
 ## Free Tooltip 0.3.2
 

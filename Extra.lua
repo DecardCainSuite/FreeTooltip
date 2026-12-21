@@ -52,7 +52,8 @@ local function OnUnit(tip)
     for i = 1, (raid and GetNumGroupMembers() or GetNumSubgroupMembers()) do
         local u = raid and ("raid" .. i) or ("party" .. i)
         local name = UnitName(u)
-        if ns.Str(name) and not UnitIsUnit(u, "player") then
+        local isMe = UnitIsUnit(u, "player")   -- may be secret: a secret answer keeps the member, as before
+        if ns.Str(name) and (ns.IsSecret(isMe) or not isMe) then
             local _, class = UnitClass(u)
             local c = class and RAID_CLASS_COLORS[class]
             members[#members + 1] = { unit = u, name = c and ("|c" .. (c.colorStr or "ffffffff") .. name .. "|r") or name }

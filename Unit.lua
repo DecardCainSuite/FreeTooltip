@@ -94,7 +94,8 @@ local function OnUnit(tip)
         if UnitExists(tu) then
             local name = UnitName(tu)
             if not ns.IsSecret(name) and name then
-                if UnitIsUnit(tu, "player") then
+                local isMe = UnitIsUnit(tu, "player")   -- may be secret: only a plain true counts as "YOU"
+                if not ns.IsSecret(isMe) and isMe then
                     tip:AddLine("Target: |cffff6b61YOU|r", 0.8, 0.8, 0.8)
                 else
                     local _, tc = UnitClass(tu)
