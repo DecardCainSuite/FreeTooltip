@@ -34,6 +34,7 @@ The game's tooltips, easier to read, in the Free suite's look.
 - Guild line with the rank ("<Cain> Officer"), green when it is your own guild.
 - Level coloured by difficulty.
 - What they target: "Target: YOU" stands out in red.
+- **PvP rank**, when the game gives it (off by default).
 
 ## Items and spells
 

@@ -2,6 +2,11 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Tooltip 0.5.0
+
+- **PvP rank** on player tooltips (option, off by default): a "PvP rank N" line from the honour level the game gives. It is kept in compact mode. No line appears when the game gives no readable value.
+- **Audit fixes**: tooltips are written to only when the game gives a plain read of their size, not only when `IsForbidden` says so. The default-anchor hook logs its errors instead of raising them into the game. Tooltips already visible when the addon loads are styled at once. Shared tooltips (quest, comparison) keep the Free background. The health bar's alpha is re-applied on each show.
+
 ## Free Tooltip 0.4.0
 
 - **Cursor anchor with a protected owner**: when the owner of a tooltip is protected or missing, the tooltip now follows the cursor (UIParent is used as its owner). It no longer stays where the game puts it, as 0.3.2 said.
