@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Tooltip 0.5.1
+
+- **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
+
 ## Free Tooltip 0.5.0
 
 - **PvP rank** on player tooltips (option, off by default): a "PvP rank N" line from the honour level the game gives. It is kept in compact mode. No line appears when the game gives no readable value.
