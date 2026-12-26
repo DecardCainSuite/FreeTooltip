@@ -89,3 +89,33 @@ do
     eq("no runtime error (audit)", #(FreeTooltipDB.errors or {}), 0)
     io.write(string.format("0.4.1: %d passed, %d failed\n", pass, fail))
 end
+
+-- 0.5.2: a secret class (battlegrounds) raises when used as a key; the tooltip is still completed
+do
+    local pass, fail = 0, 0
+    local function eq(n, g, w) if g == w then pass = pass + 1 else fail = fail + 1; io.write("FAIL " .. n .. " got " .. tostring(g) .. " want " .. tostring(w) .. "\n") end end
+    local ns = NS
+    setmetatable(RAID_CLASS_COLORS, { __index = function(_, k) if k == SECRET then error("attempted to index a table that cannot be indexed with secret keys") end end })
+    local realClass, realIs, realName, realGroup, realNum = UnitClass, UnitIsUnit, UnitName, IsInGroup, GetNumSubgroupMembers
+    UnitClass = function() return SECRET, SECRET end
+    UnitIsUnit = function(a, b) return a == "party1target" end
+    UnitName = function(u) return u == "party1" and "Ally" or "Other" end
+    IsInGroup = function() return true end
+    IsInRaid = function() return false end
+    GetNumSubgroupMembers = function() return 1 end
+    ns.P().showTarget, ns.P().targetedBy = true, true
+    FreeTooltipDB.errors = {}
+    GameTooltip._lines = 3
+    lines[1]._rgb = nil
+    lines[2]._text = "<Cain>"; lines[3]._text = "Level 24 Human Mage (Player)"
+    CALLS[2](GameTooltip)
+    eq("secret class: no error", #FreeTooltipDB.errors, 0)
+    for _, e in ipairs(FreeTooltipDB.errors) do io.write("  error: " .. e.where .. ": " .. e.msg .. "\n") end
+    eq("secret class: name keeps the game's colour", lines[1]._rgb, nil)
+    eq("secret class: guild rank", lines[2]._text, "<Cain> |cff9a9fb0Officer|r")
+    eq("secret class: level", lines[3]._text, "Level |cffffff0024|r Human Mage (Player)")
+    eq("secret class: target", lines[4]._text, "Target: Other")
+    eq("secret class: targeted by", lines[5]._text, "Targeted by: Ally")
+    UnitClass, UnitIsUnit, UnitName, IsInGroup, GetNumSubgroupMembers = realClass, realIs, realName, realGroup, realNum
+    io.write(string.format("0.5.2: %d passed, %d failed\n", pass, fail))
+end

@@ -1,3 +1,7 @@
+## Free Tooltip 0.5.2
+
+- **Player tooltips in battlegrounds**: the game can hide a player's class there, and the tooltip then stopped half-way (no guild rank, level colour or target line). It is now completed, without the class colour when the class is hidden.
+
 ## Free Tooltip 0.5.1
 
 - **Narrower options**: rows, tabs and the side list are tighter, so the options fit in a much smaller Free Hub window.
