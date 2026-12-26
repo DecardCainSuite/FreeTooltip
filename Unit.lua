@@ -45,7 +45,8 @@ local function OnUnit(tip)
     local r, g, b
     if isPlayer then
         local _, class = UnitClass(unit)
-        local c = class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
+        -- the class can be secret (battlegrounds): a secret key is an error, so the game's own colours stay then
+        local c = ns.Str(class) and RAID_CLASS_COLORS and RAID_CLASS_COLORS[class]
         if c then
             if P.nameByClass then local l1 = Line(tip, 1); if l1 then l1:SetTextColor(c.r, c.g, c.b) end end
             if P.borderByClass then r, g, b = c.r, c.g, c.b end
@@ -99,7 +100,7 @@ local function OnUnit(tip)
                     tip:AddLine("Target: |cffff6b61YOU|r", 0.8, 0.8, 0.8)
                 else
                     local _, tc = UnitClass(tu)
-                    local c = UnitIsPlayer(tu) and tc and RAID_CLASS_COLORS[tc]
+                    local c = UnitIsPlayer(tu) and ns.Str(tc) and RAID_CLASS_COLORS[tc]
                     tip:AddLine("Target: " .. (c and ("|c" .. Hex(c) .. name .. "|r") or name), 0.8, 0.8, 0.8)
                 end
             end
