@@ -2,6 +2,10 @@
 
 Newest first. Each release's notes come from `CHANGELOG.md` at the time it was published.
 
+## Free Tooltip 0.5.3
+
+- **Drop-down lists in Free Hub**: clicking a line of an open list works again.
+
 ## Free Tooltip 0.5.2
 
 - **Player tooltips in battlegrounds**: the game can hide a player's class there, and the tooltip then stopped half-way (no guild rank, level colour or target line). It is now completed, without the class colour when the class is hidden.
