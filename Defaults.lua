@@ -14,7 +14,7 @@ ns.DEFAULTS = {
     nameByClass = true,        -- player names in class colour
     guildRank = true,          -- "<Cain> Officer"
     showTarget = true,         -- "Target: Megas Magisos" / "Target: YOU"
-    levelByDifficulty = true,  -- level coloured like quest difficulty
+    levelByDifficulty = true,  -- level in the game's difficulty colour
     hideInCombat = false,      -- no tooltip for units in the world while you fight (Shift shows it)
 
     -- items and spells

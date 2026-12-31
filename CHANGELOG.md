@@ -1,3 +1,7 @@
+## Free Tooltip 0.5.4
+
+- **Level colour**: the level now has the same colour as in the game (grey, green, yellow, orange, red). Mobs that should be green could be shown in grey.
+
 ## Free Tooltip 0.5.3
 
 - **Drop-down lists in Free Hub**: clicking a line of an open list works again.

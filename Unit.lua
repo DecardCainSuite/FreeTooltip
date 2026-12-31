@@ -26,6 +26,29 @@ end
 
 local function Hex(c) return string.format("ff%02x%02x%02x", math.floor(c.r * 255), math.floor(c.g * 255), math.floor(c.b * 255)) end
 
+-- 0.5.4: the colour of a level, asked to the game for this very unit, as its own target frame does.
+-- GetQuestDifficultyColor (used before) follows the quest rule: on Forever it turned grey too early.
+-- When the game does not answer: the rule of its own nameplate level (Blizzard_NamePlateLevelFrame, Camelot).
+function ns.LevelColour(unit, level)
+    if level <= 0 then return 1, 0.2, 0.2 end
+    if C_PlayerInfo and C_PlayerInfo.GetContentDifficultyCreatureForPlayer and GetDifficultyColor then
+        local ok, d = pcall(C_PlayerInfo.GetContentDifficultyCreatureForPlayer, unit)
+        if ok and not ns.IsSecret(d) and d then
+            local c = GetDifficultyColor(d)
+            if c then return c.r, c.g, c.b end
+        end
+    end
+    local mine = UnitEffectiveLevel and UnitEffectiveLevel("player") or UnitLevel("player")
+    local range = C_QuestLog and C_QuestLog.GetTrivialRange and C_QuestLog.GetTrivialRange()
+    if QuestDifficultyColors and not ns.IsSecret(mine) and mine and not ns.IsSecret(range) and range then
+        local diff = level - mine
+        local c = QuestDifficultyColors[(diff < -range and "trivial") or (diff <= -3 and "standard")
+            or (diff <= 2 and "difficult") or (diff <= 4 and "verydifficult") or "impossible"]
+        if c then return c.r, c.g, c.b end
+    end
+    return 1, 0.82, 0
+end
+
 local function UnitOf(tip)
     local _, unit = tip:GetUnit()
     if unit == nil or ns.IsSecret(unit) then
@@ -77,7 +100,8 @@ local function OnUnit(tip)
     if P.levelByDifficulty then
         local level = UnitLevel(unit)
         if not ns.IsSecret(level) and level then
-            local c = (level > 0 and GetQuestDifficultyColor and GetQuestDifficultyColor(level)) or { r = 1, g = 0.2, b = 0.2 }
+            local lr, lg, lb = ns.LevelColour(unit, level)
+            local c = { r = lr, g = lg, b = lb }
             for i = 2, math.min(5, tip:NumLines()) do
                 local l = Line(tip, i)
                 local t = l and ns.Str(l:GetText())

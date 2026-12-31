@@ -21,7 +21,10 @@ UnitClass = function(u) return "Mage", "MAGE" end
 UnitLevel = function() return 24 end
 UnitIsUnit = function(a, b) return a == "mouseovertarget" and b == "player" end
 GetGuildInfo = function(u) if u == "player" then return "Cain", "GM" end return "Cain", "Officer" end
-GetQuestDifficultyColor = function() return { r = 1, g = 1, b = 0 } end
+GetQuestDifficultyColor = function() return { r = 0.5, g = 0.5, b = 0.5 } end   -- the quest rule, not used any more
+C_PlayerInfo = C_PlayerInfo or {}
+C_PlayerInfo.GetContentDifficultyCreatureForPlayer = function() return 2 end
+GetDifficultyColor = function(d) return d == 2 and { r = 1, g = 1, b = 0 } or nil end
 UnitReaction = function() return 5 end
 CALLS = {}
 TooltipDataProcessor = { AddTooltipPostCall = function(kind, fn) local prev = CALLS[kind]; CALLS[kind] = prev and function(t) prev(t); fn(t) end or fn end }
@@ -118,4 +121,34 @@ do
     eq("secret class: targeted by", lines[5]._text, "Targeted by: Ally")
     UnitClass, UnitIsUnit, UnitName, IsInGroup, GetNumSubgroupMembers = realClass, realIs, realName, realGroup, realNum
     io.write(string.format("0.5.2: %d passed, %d failed\n", pass, fail))
+end
+
+-- 0.5.4: the level takes the game's colour for the unit, not the quest colour
+do
+    pass, fail = 0, 0
+    local names = { [0] = "trivial", "standard", "difficult", "verydifficult", "impossible" }
+    QuestDifficultyColors = { trivial = { r = 0.5, g = 0.5, b = 0.5 }, standard = { r = 0.25, g = 0.75, b = 0.25 },
+        difficult = { r = 1, g = 0.82, b = 0 }, verydifficult = { r = 1, g = 0.5, b = 0.25 }, impossible = { r = 1, g = 0.1, b = 0.1 } }
+    GetDifficultyColor = function(d) return QuestDifficultyColors[names[d]] end
+    GetQuestDifficultyColor = function() return QuestDifficultyColors.trivial end
+    local answer
+    C_PlayerInfo = C_PlayerInfo or {}
+    C_PlayerInfo.GetContentDifficultyCreatureForPlayer = function() if answer == "error" then error("no unit") end return answer end
+    local function is(label, level, want)
+        local r, g, b = ns.LevelColour("mouseover", level)
+        local c = QuestDifficultyColors[want]
+        eq(label, r .. "/" .. g .. "/" .. b, c.r .. "/" .. c.g .. "/" .. c.b)
+    end
+    for d = 0, 4 do answer = d; is("0.5.4 game says " .. names[d], 53, names[d]) end
+    -- no usable answer: the rule of the game's own nameplate
+    UnitEffectiveLevel = function() return 60 end
+    C_QuestLog = C_QuestLog or {}; C_QuestLog.GetTrivialRange = function() return 8 end
+    for _, a in ipairs({ "error", SECRET }) do
+        answer = a
+        is("0.5.4 fallback 51", 51, "trivial"); is("0.5.4 fallback 53", 53, "standard"); is("0.5.4 fallback 57", 57, "standard")
+        is("0.5.4 fallback 58", 58, "difficult"); is("0.5.4 fallback 63", 63, "verydifficult"); is("0.5.4 fallback 65", 65, "impossible")
+    end
+    eq("0.5.4 skull", (select(2, ns.LevelColour("mouseover", -1))), 0.2)
+    eq("0.5.4 nothing logged", #FreeTooltipDB.errors, 0)
+    io.write(string.format("0.5.4: %d passed, %d failed\n", pass, fail))
 end
